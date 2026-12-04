@@ -1,6 +1,6 @@
 # Hi, I'm Kayvan 👋
 
-I'm an **AI engineer in San Francisco** working on speech recognition, conversational AI and developer tools. I'm a software engineer at **Clipboard Sports** and a teaching assistant for graduate data science courses at the **University of San Francisco**.
+I'm an **AI engineer in San Francisco** working on speech recognition, conversational AI and developer tools. I'm also a teaching assistant at the **University of San Francisco**, where I've supported three graduate data science courses.
 
 I founded [BuildGist](https://buildgist.com/) and [ResumeAI](https://withresumeai.com/). I'm open to full-time roles in speech, machine learning and infrastructure.
 
@@ -63,6 +63,8 @@ As of December 3, 2026, [332 of my pull requests](https://github.com/search?q=au
 </details>
 
 ## Experience and education
+
+From October to December 2026, I worked as a software engineer at **Clipboard Sports**, building and testing features across the frontend and backend with the founder and engineering team.
 
 At **Asurion**, I built a pipeline that automatically labeled over 400,000 audio samples for Whisper fine-tuning. Labeling accuracy improved from 50% to over 88%. I deployed the model in a real-time LiveKit pipeline for testing conversational agents.
 
