@@ -1,65 +1,81 @@
 # Hi, I'm Kayvan 👋
 
-**Speech and ML engineer** in San Francisco. M.S. Data Science & AI, University of San Francisco, 2026.
-**Open to full-time roles** in speech, ML, or infrastructure.
+I'm an **AI engineer in San Francisco** working on speech recognition, conversational AI and developer tools. I'm a software engineer at **Clipboard Sports** and a teaching assistant for graduate data science courses at the **University of San Francisco**.
 
-Most of my recent work lives in other people's repositories: **101 pull requests merged into third-party production projects, with more in review.**
+I founded [BuildGist](https://buildgist.com/) and [ResumeAI](https://withresumeai.com/). I'm open to full-time roles in speech, machine learning and infrastructure.
 
-🌐 [Portfolio](https://kayvan-zahiri.github.io/Portfolio/) · 💼 [LinkedIn](https://www.linkedin.com/in/kayvan-zahiri/) · 📫 kzahiri@dons.usfca.edu
+[Portfolio](https://kayvan-zahiri.github.io/Portfolio/) · [Résumé (PDF)](https://kayvan-zahiri.github.io/Portfolio/Kayvan_Zahiri_Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/kayvan-zahiri/) · [kzahiri@dons.usfca.edu](mailto:kzahiri@dons.usfca.edu)
 
----
+## Research
+
+**[Slim Attention](https://arxiv.org/abs/2503.05840v3)** · Nils Graef, Kayvan Zahiri and Andrew Wasielewski · arXiv, October 2026 revision
+
+We showed how to halve context memory for multi-head attention while preserving the same computation. On Whisper, context memory fell to one-eighth of the original size. I tested how numerical precision affects cross-attention across Whisper model sizes. [Code](https://github.com/OpenMachine-ai/transformer-tricks) · [Whisper experiments](https://github.com/OpenMachine-ai/transformer-tricks/pull/23)
+
+**[asr-age-gap](https://github.com/Kayvan-Zahiri/asr-age-gap)** · When does a voice agent interrupt?
+
+On 2,760 matched Common Voice clips, Whisper transcribed speakers in their seventies more accurately than speakers in their twenties. A fixed 700 ms silence threshold exposed a different problem. **19.7%** of utterances from speakers in their sixties contained a pause that long, compared with **8.0%** for speakers in their twenties. An agent could cut someone off even when it transcribed every word correctly.
 
 ## Open source
 
-**Merged**
+As of December 3, 2026, [332 of my pull requests](https://github.com/search?q=author%3AKayvan-Zahiri+is%3Apr+is%3Amerged+-user%3AKayvan-Zahiri+is%3Apublic+merged%3A%3C%3D2026-12-03&type=pullrequests) had been merged into public repositories outside my account, including **101+ in third-party production projects**.
 
-- **[OpenAI Whisper #2836](https://github.com/openai/whisper/pull/2836)**: the English text normalizer rewrote the `1` inside `3.1` and `1%`, silently deleting the percent sign. It ran on both sides of every WER comparison, so the scores never moved and nothing flagged it. Merged by a Whisper paper author.
-- **[Google SentencePiece #1320](https://github.com/google/sentencepiece/pull/1320)**: `and` returns its operand, not a bool, so on an empty batch the `return_bytes` flag became `[]` instead of `False` and reached the binding as a list where a bool was expected. Every other `return_type` gave `[]`; `offset_mapping` raised `TypeError`. Merged by Taku Kudo, who wrote SentencePiece.
-- **[NVIDIA DALI #6471](https://github.com/NVIDIA/DALI/pull/6471)**: the torchvision-style `ColorJitter` passed hue straight to `fn.color_twist`, which takes degrees, while torchvision gives hue as a fraction of a full turn. Every hue jitter came out 360x too small, so `hue=0.5` rotated half a degree instead of 180.
-- **[torchmetrics #3455](https://github.com/Lightning-AI/torchmetrics/pull/3455)**: PESQ raised on any sample the backend could not score, taking the whole batch down with it; those samples now return `nan` and the rest of the batch survives.
-- **[Meta FAISS](https://github.com/facebookresearch/faiss/commit/b4c66ba)**: `index_factory` round-trips dropped the storage index for HNSW, so rebuilding from the returned string gave you a different index.
-- **[uv #21144](https://github.com/astral-sh/uv/pull/21144) and [#21146](https://github.com/astral-sh/uv/pull/21146)**: both merged by Astral's co-founder.
-- **[Hugging Face Transformers #47888](https://github.com/huggingface/transformers/pull/47888)**: the ASR pipeline destroyed stereo audio in channels-last layout.
-- **[librosa #2087](https://github.com/librosa/librosa/pull/2087)**: merged by the library's creator.
-- **Python SDKs:** [Deepgram #767](https://github.com/deepgram/deepgram-python-sdk/pull/767), [ElevenLabs #858](https://github.com/elevenlabs/elevenlabs-python/pull/858), [AssemblyAI #234](https://github.com/AssemblyAI/assemblyai-python-sdk/pull/234).
+| Project | What I fixed |
+| --- | --- |
+| [OpenAI Whisper #2836](https://github.com/openai/whisper/pull/2836) | Preserved numbers like `3.1` and `1%` during text normalization. The bug affected both sides of word error rate comparisons, hiding its effect on the score. |
+| [Google SentencePiece #1320](https://github.com/google/sentencepiece/pull/1320) | Kept an empty batch from passing a list where the Python binding expected a Boolean. Taku Kudo, the project's creator, merged the fix. |
+| [NVIDIA NeMo #16200](https://github.com/NVIDIA-NeMo/Speech/pull/16200) and [#16201](https://github.com/NVIDIA-NeMo/Speech/pull/16201) | Included the last audio frame in speech segments and fixed an evaluator that could report fewer than zero missed detections. |
+| [TorchMetrics #3452](https://github.com/Lightning-AI/torchmetrics/pull/3452) and [#3455](https://github.com/Lightning-AI/torchmetrics/pull/3455) | Bounded memory use for precision-recall curves and kept an unscorable speech sample from failing a whole batch. |
+| [Hugging Face Transformers #47888](https://github.com/huggingface/transformers/pull/47888) | Corrected stereo-to-mono conversion for channels-last audio in the speech recognition pipeline. |
+| [NVIDIA DALI #6471](https://github.com/NVIDIA/DALI/pull/6471) | Converted hue fractions to degrees so a half-turn rotates colors by 180°. |
+| [Meta FAISS](https://github.com/facebookresearch/faiss/commit/b4c66ba) | Preserved the HNSW storage index when converting an index to a factory string and back. |
 
-**In review:** [ONNX Runtime](https://github.com/microsoft/onnxruntime/pull/32376), [NVIDIA NeMo](https://github.com/NVIDIA-NeMo/Speech/pull/16200), [PyTorch Audio](https://github.com/pytorch/audio/pull/4227), [SciPy](https://github.com/scipy/scipy/pull/25923), [scikit-learn](https://github.com/scikit-learn/scikit-learn/pull/34716), and the [Anthropic Python SDK](https://github.com/anthropics/anthropic-sdk-python/pull/1906).
+<details>
+<summary>More contributions and active reviews</summary>
 
----
+- **Speech and audio** · [Deepgram #807](https://github.com/deepgram/deepgram-python-sdk/pull/807) and [#767](https://github.com/deepgram/deepgram-python-sdk/pull/767), [pyannote.audio #2049](https://github.com/pyannote/pyannote-audio/pull/2049), [librosa #2087](https://github.com/librosa/librosa/pull/2087), [ElevenLabs #858](https://github.com/elevenlabs/elevenlabs-python/pull/858), [AssemblyAI #234](https://github.com/AssemblyAI/assemblyai-python-sdk/pull/234)
+- **Python tooling** · [coverage.py #2258](https://github.com/coveragepy/coveragepy/pull/2258), [uv #21144](https://github.com/astral-sh/uv/pull/21144) and [#21146](https://github.com/astral-sh/uv/pull/21146)
+- **Models and documents** · Five graph rewriting fixes in Microsoft ONNX Script and [Docling #4836](https://github.com/docling-project/docling/pull/4836) for multilingual transcription.
+
+[View current open pull requests on GitHub](https://github.com/search?q=author%3AKayvan-Zahiri+is%3Apr+is%3Aopen+-user%3AKayvan-Zahiri+is%3Apublic&type=pullrequests)
+
+</details>
 
 ## Projects
 
-**[asr-age-gap](https://github.com/Kayvan-Zahiri/asr-age-gap) — who voice systems leave out**
-Whisper transcribes older speakers *more* accurately, not less. The failure is elsewhere: at a fixed 700ms endpoint threshold, speakers in their sixties are read as finished mid-sentence 19.7% of the time against 8.0% in their twenties, because they take about twice as many internal pauses. Word error rate cannot see it. A semantic turn model halves the gap.
-`Whisper` · `Common Voice` · `speaker-bootstrapped CIs`
+- **[BuildGist](https://buildgist.com/)** · My macOS app explains what Claude Code, Cursor and Codex changed, cites relevant code, ranks issues by severity and hands tasks between agents. I built an evaluation suite that checks factual accuracy and planted-bug detection alongside latency and inference cost.
+- **[ResumeAI](https://withresumeai.com/)** · I built this resume editor solo with Next.js, TypeScript, Supabase, Claude and Stripe. It scores ATS compatibility, rewrites bullets and exports PDF and DOCX files. The app and Chrome extension reached users in 7+ countries.
+- **[ParkCast SF](https://github.com/Brandonminer333/ParkCast-SF)** · Our parking occupancy API covers 12,700 San Francisco blocks. The LightGBM model achieved 8.98 MAE and 0.73 R². GitHub Actions retrains it and compares candidates on a shared test set before deployment to Cloud Run. [Live map](https://parkcast-sf.vercel.app/)
+- **[Fieldglass](https://github.com/Kayvan-Zahiri/fieldglass)** · Compare a pendulum's predicted period of 0.999 seconds with the measured 1.023 seconds, then change its length and inspect the models. [Interactive demo](https://kayvan-zahiri.github.io/fieldglass/)
+- **[State of ATS 2026](https://github.com/Kayvan-Zahiri/state-of-ats-2026)** · An open dataset and Node.js API covering 738 employers. The November 9 snapshot has 436 verified entries and 565 recorded application hosts.
 
-**[state-of-ats-2026](https://github.com/Kayvan-Zahiri/state-of-ats-2026) — which ATS each large employer uses**
-Open dataset covering 738 large employers, 704 verified against the live careers-portal apply host, 551 with a recorded evidence host you can check yourself. MIT licensed, free keyless API.
+<details>
+<summary>More projects in speech, agents, apps and data science</summary>
 
-**[ResumeAI](https://withresumeai.com) — ATS resume optimizer**
-Full-stack AI product I founded and built solo: compatibility scoring, bullet rewriting, cover letters, PDF/DOCX export, Chrome extension. Active users across 7+ countries.
-`Next.js` · `TypeScript` · `Supabase` · `Claude API` · `Stripe`
+- **Voice AI** · [turntune](https://github.com/Kayvan-Zahiri/turntune) compares turn detectors across 40 conversations. [speko-voicebench](https://github.com/Kayvan-Zahiri/speko-voicebench) measures transcription accuracy and latency on the same 15 clips.
+- **Agent evaluation** · [EARTHBENCH](https://github.com/Kayvan-Zahiri/earthbench) checks when a geospatial agent should decline to answer. [Cost-aware agent router](https://github.com/Kayvan-Zahiri/cost-aware-agent-router) measures the cost of completing a task. [Structured output agent](https://github.com/Kayvan-Zahiri/structured-output-agent) compares ways to repair invalid model responses.
+- **Developer tools** · [agent-hands](https://github.com/Kayvan-Zahiri/agent-hands) records and replays workflows in legacy web apps. [handoff-note](https://github.com/Kayvan-Zahiri/claude-code-handoff) carries context between coding agents. [brainwire](https://github.com/Kayvan-Zahiri/neuralink-compression) compresses electrode recordings losslessly.
+- **Apps** · [PantrIQ](https://apps.apple.com/us/app/pantriq/id6746662127) turns pantry items into recipes and shopping lists. [IceBreaker Bay](https://github.com/Kayvan-Zahiri/icebreaker-bay) helps communities plan hockey programs.
+- **Data and search** · [Music streaming analysis](https://github.com/Kayvan-Zahiri/593-final-project), [Semiparametric Regression Visualizer](https://github.com/Kayvan-Zahiri/Semiparametric-Regression) and [Java search engine](https://github.com/Kayvan-Zahiri/SearchEngine-kzahiri1).
 
-**[ParkCast SF](https://github.com/Brandonminer333/ml-ops-final-project-team-ParkCast-SF) — end-to-end MLOps**
-Parking-occupancy API serving 12.7K SF blocks at 8.98 MAE / 0.73 R². Automated retraining with a champion-challenger gate that blocks silent regressions before deploy.
-`FastAPI` · `LightGBM` · `Docker` · `Cloud Run` · `MLflow`
+[Full project portfolio](https://kayvan-zahiri.github.io/Portfolio/#work)
 
-→ More on my [portfolio site](https://kayvan-zahiri.github.io/Portfolio/).
+</details>
 
----
+## Experience and education
 
-## Tech
+At **Asurion**, I built a pipeline that automatically labeled over 400,000 audio samples for Whisper fine-tuning. Labeling accuracy improved from 50% to over 88%. I deployed the model in a real-time LiveKit pipeline for testing conversational agents.
 
-**Languages:** Python · TypeScript · Java · C · SQL
-**AI/ML:** PyTorch · Whisper · LiveKit · scikit-learn · LLM fine-tuning · RAG · model evaluation
-**Data:** PySpark · Pandas · NumPy · Dagster · dlt/dbt · Airflow
-**Infra:** AWS · GCP · Docker · MLflow · GitHub Actions
+Earlier, I built data pipelines at **Spotly Jobs**, trained and evaluated language models at **Outlier AI**, and developed software for **USF** and **Founders Network**. [Full work history](https://kayvan-zahiri.github.io/Portfolio/#experience)
 
----
+- **University of San Francisco** · M.S. in Data Science and Artificial Intelligence (2026) · B.S. in Computer Science (2025)
+- **Certifications** · AWS Certified Cloud Practitioner · Google Cloud Digital Leader
 
-## Experience
+## Tools I use
 
-**AI Engineer, Asurion** (through June 2026) — real-time voice AI: Whisper fine-tuning and low-latency LiveKit pipelines in production.
-Previously **Spotly Jobs** (dlt/dbt + Dagster ETL) and **Outlier AI** (RLHF training and LLM evaluation).
-
-🏅 AWS Certified Cloud Practitioner · Google Cloud Digital Leader
+| Area | Technologies |
+| --- | --- |
+| Languages | Python, TypeScript, JavaScript, Java, C, SQL |
+| Speech and ML | PyTorch, Whisper, LiveKit, LightGBM, scikit-learn, LLM fine-tuning, RLHF, RAG, model evaluation |
+| Web and mobile | React, Next.js, React Native, Expo, FastAPI, Tauri, Supabase, Stripe |
+| Data and infrastructure | PostgreSQL, SQLite, MongoDB, PySpark, pandas, NumPy, Dagster, dlt, dbt, Airflow, MLflow, Docker, GitHub Actions, AWS, GCP |
