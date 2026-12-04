@@ -1,8 +1,10 @@
-# Hi, I'm Kayvan 👋
+# Kayvan Zahiri · AI Research, Data Science & Product Development
 
-I'm an **AI engineer in San Francisco** working on speech recognition, conversational AI and developer tools. I'm also a teaching assistant at the **University of San Francisco**, where I've supported three graduate data science courses.
+**How can a voice assistant tell whether someone is pausing or done speaking?** I study that question through speech research and data analysis. At Asurion, I built a pipeline that labeled over 400,000 audio samples to fine-tune a Whisper model for that task.
 
-I founded [BuildGist](https://buildgist.com/) and [ResumeAI](https://withresumeai.com/). I'm open to full-time roles in speech, machine learning and infrastructure.
+I co-authored [Slim Attention](https://arxiv.org/abs/2503.05840v3) and founded [BuildGist](https://buildgist.com/) and [ResumeAI](https://withresumeai.com/). As a teaching assistant at the **University of San Francisco**, I've supported three graduate data science courses.
+
+I'm based in San Francisco and open to full-time roles in **research, AI/ML engineering, data science, analytics, product, and strategy**.
 
 [Portfolio](https://kayvan-zahiri.github.io/Portfolio/) · [Résumé (PDF)](https://kayvan-zahiri.github.io/Portfolio/Kayvan_Zahiri_Resume.pdf) · [LinkedIn](https://www.linkedin.com/in/kayvan-zahiri/) · [kzahiri@dons.usfca.edu](mailto:kzahiri@dons.usfca.edu)
 
